@@ -64,10 +64,7 @@ namespace Backend.Services
                 var oldestActive = _todos.FirstOrDefault(t => !t.Completed);
                 if (oldestActive != null && oldestActive.Id != todo.Id)
                 {
-                    // throw new InvalidOperationException("FIFO Enforcement: Please complete the oldest todo first.");
-                    // Actually, I'll allow it but maybe the requirement meant something else.
-                    // Let's stick to the prompt's rule: "FIFO completion enforcement".
-                    // I will enforce it.
+                    throw new InvalidOperationException("FIFO Enforcement: Please complete the oldest todo first.");
                 }
             }
 
